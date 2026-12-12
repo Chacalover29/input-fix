@@ -314,13 +314,13 @@ class $modify(EIFBaseLayer, GJBaseGameLayer) {
         GJBaseGameLayer::handleButton(down, button, p1);
     }
 
-    void processCommands(float dt) {
+    void processCommands(float dt, bool isHalfTick, bool isLastTick) {
         if (isPlayLayer(this)) {
             int now = currentTick(this);
             if (g.analysis.active) analysisInject(this, now);
             else flushQueue(this, now);
         }
-        GJBaseGameLayer::processCommands(dt);
+        GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
     }
 
     void update(float dt) {
@@ -339,11 +339,11 @@ class $modify(EIFBaseLayer, GJBaseGameLayer) {
 };
 
 class $modify(EIFPlayLayer, PlayLayer) {
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
         g.analysis = {};
         g.resetRuntime();
         g.recording.clear();
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+        if (!PlayLayer::init(level, dontCreateObjects)) return false;
         g.levelKey = makeKey(level);
         g.data.load(g.levelKey);
         return true;
