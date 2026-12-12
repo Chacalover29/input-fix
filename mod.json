@@ -1,0 +1,36 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"id": "tuusuario.early-input-fix",
+	"name": "Early Input Fix",
+	"version": "v0.1.0",
+	"developer": "TuUsuario",
+	"description": "Si clickeas antes de tiempo y ese click te mataria, lo retrasa al primer tick donde sobrevivis (hasta 2/4/8/16 ticks).",
+	"settings": {
+		"max-correction": {
+			"name": "Correccion maxima (ticks)",
+			"description": "Cuantos ticks de fisica (240 por segundo) como maximo se puede retrasar un click temprano. Tambien se cambia con el boton del menu de pausa.",
+			"type": "string",
+			"default": "4",
+			"one-of": ["2", "4", "8", "16"]
+		},
+		"analysis-speed": {
+			"name": "Velocidad del analisis",
+			"description": "Cuantas actualizaciones de fisica se corren por frame durante el pre-bot. Mas alto = mas rapido (y mas pesado).",
+			"type": "int",
+			"default": 8,
+			"min": 1,
+			"max": 64
+		},
+		"test-window": {
+			"name": "Ventana de prueba (ticks)",
+			"description": "Durante el analisis, cuantos ticks despues del click se espera para decidir si sobreviviste (se corta antes si llega el siguiente click).",
+			"type": "int",
+			"default": 240,
+			"min": 30,
+			"max": 960
+		}
+	}
+}
